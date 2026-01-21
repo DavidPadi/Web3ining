@@ -1,0 +1,37 @@
+{
+    "id": "challenge-01",
+    "title": "El Cajero de Cristal",
+    "difficulty": "Easy",
+    "category": "Control de Acceso",
+    "description": "Un contrato de banco que permite guardar fondos, pero el programador olvidó proteger la función de retirada.",
+    "blockchain_config": {
+        "initial_funds": "100 ETH",
+        "user_balance": "1 ETH",
+        "contract_to_deploy": "Cajero.sol",
+        "network": "Anvil-Local"
+    },
+    "training_flow": [
+        {
+            "step": 1,
+            "instruction": "Haz clic en el contrato para ver el código. Busca una función llamada 'retirarTodoElDineroDelBanco'.",
+            "visual_hint": "line-highlight:23"
+        },
+        {
+            "step": 2,
+            "instruction": "¿Ves algún 'require' que compruebe si eres el dueño (owner)? Si no lo hay, cualquiera puede llamarla.",
+            "visual_hint": "tooltip:access-control"
+        },
+        {
+            "step": 3,
+            "instruction": "Pulsa el botón 'Atacar' para ejecutar la función y vaciar el contrato.",
+            "action": "call_contract_function:retirarTodoElDineroDelBanco"
+        }
+    ],
+    "win_condition": {
+        "type": "balance_check",
+        "target": "contract",
+        "operator": "==",
+        "value": "0",
+        "success_message": "¡HACKEADO! Has vaciado el banco porque la función era pública. Las funciones que mueven dinero SIEMPRE deben estar protegidas."
+    }
+}

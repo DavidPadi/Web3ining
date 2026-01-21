@@ -1,0 +1,37 @@
+{
+    "id": "challenge-02",
+    "title": "La Bóveda Infinita",
+    "difficulty": "Medium",
+    "category": "Reentrada",
+    "description": "Un contrato de bóveda que permite retirar tu saldo, pero el orden de las operaciones es peligroso.",
+    "blockchain_config": {
+        "initial_funds": "50 ETH",
+        "user_balance": "5 ETH",
+        "contract_to_deploy": "Boveda.sol",
+        "network": "Anvil-Local"
+    },
+    "training_flow": [
+        {
+            "step": 1,
+            "instruction": "Analiza la función 'retirar'. Observa que la transferencia externa ocurre en la línea 22, antes de resetear el saldo en la línea 25.",
+            "visual_hint": "line-highlight:22"
+        },
+        {
+            "step": 2,
+            "instruction": "Un atacante podría desplegar un contrato que llame a 'retirar' repetidamente antes de que el saldo llegue a cero.",
+            "visual_hint": "tooltip:reentrancy"
+        },
+        {
+            "step": 3,
+            "instruction": "Vacía el contrato para completar el reto.",
+            "action": "reentrancy_attack"
+        }
+    ],
+    "win_condition": {
+        "type": "balance_check",
+        "target": "contract",
+        "operator": "==",
+        "value": "0",
+        "success_message": "¡INCREÍBLE! Has ejecutado un ataque de reentrada. Recuerda siempre: Efectos antes de Interacciones."
+    }
+}
